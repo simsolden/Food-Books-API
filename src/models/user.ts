@@ -47,7 +47,7 @@ const user = new Schema({
   },
   emailVerified: {
     type: Boolean,
-    default: false,
+    default: true,
   },
   picturiUri: {
     type: String,

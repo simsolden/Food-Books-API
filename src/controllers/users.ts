@@ -20,14 +20,14 @@ export const createUser = async (req: any, res: any, next: any) => {
   req.body.role && user.set('role', req.body.role);
   req.body.pictureUri && user.set('picturiUri', req.body.picturiUri);
 
-  const transporter = nodemailer.createTransport({
-    host: 'smtp.ethereal.email',
-    port: 587,
-    auth: {
-      user: 'jeromy73@ethereal.email',
-      pass: '4Mm33ApMEFGDMYACW2',
-    },
-  });
+  // const transporter = nodemailer.createTransport({
+  //   host: 'smtp.ethereal.email',
+  //   port: 587,
+  //   auth: {
+  //     user: 'jeromy73@ethereal.email',
+  //     pass: '4Mm33ApMEFGDMYACW2',
+  //   },
+  // });
 
   try {
     const userResponse = await User.create(user);
@@ -37,12 +37,12 @@ export const createUser = async (req: any, res: any, next: any) => {
     const confirmationToken = jwt.sign({ userId: user._id.toString() }, process.env.EMAIL_TOKEN_SECRET!);
     const url = `${process.env.WEBSITE_URL}/confirmation/${confirmationToken}`;
 
-    let info = await transporter.sendMail({
-      from: '"FoodBooks" <info@foodbooks.fr>', // sender address
-      to: req.body.email, // list of receivers
-      subject: 'Email de confirmation Foodbooks.fr', // Subject line
-      html: `<b>Cliquez sur ce lien pour confirmer votre inscription FoodBooks : <a target="_blank" href="${url}">${process.env.WEBSITE_URL}/confirmation</a></b>`, // html body
-    });
+    // let info = await transporter.sendMail({
+    //   from: '"FoodBooks" <info@foodbooks.fr>', // sender address
+    //   to: req.body.email, // list of receivers
+    //   subject: 'Email de confirmation Foodbooks.fr', // Subject line
+    //   html: `<b>Cliquez sur ce lien pour confirmer votre inscription FoodBooks : <a target="_blank" href="${url}">${process.env.WEBSITE_URL}/confirmation</a></b>`, // html body
+    // });
 
     // @ts-ignore
     res.status(200).json({ user: { ...userResponse._doc } });
