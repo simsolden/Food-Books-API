@@ -37,14 +37,19 @@ recipesRouter.post('/recipes/upload', auth, upload.single('image'), uploadPictur
 app.use(usersRouter);
 app.use(notFoundHandler);
 
-mongoose.set('useNewUrlParser', true);
-mongoose.set('useFindAndModify', false);
-mongoose.set('useCreateIndex', true);
-mongoose.connect(process.env.DB_URL || 'mongodb://localhost/food-books', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-});
+const startServer = async () => {
+  try {
+    console.log(`URL : ${process.env.DB_URL}`);
 
-const db = mongoose.connection;
+    await mongoose.connect(process.env.DB_URL || 'mongodb://localhost/food-books', {
+      dbName : 'food-books',
+    });
+    console.log('Connected to MongoDB');
+    app.listen(3030, () => console.log('listening to 3030'));
+  } catch (error) {
+    console.error('MongoDB connection failed:', error);
+    process.exit(1);
+  }
+};
 
-app.listen(3030, () => console.log('listening to 3030'));
+startServer();

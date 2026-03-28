@@ -1,6 +1,8 @@
 import fs from 'fs';
-import { ObjectId } from 'mongodb';
+import mongoose from 'mongoose';
 import HttpException from '../common/HttpException';
+
+const ObjectId = mongoose.Types.ObjectId;
 import { Recipe } from '../models/recipe';
 import safe from 'safe-regex';
 
@@ -42,7 +44,7 @@ export const createRecipe = async (req: any, res: any) => {
 export const findRecipes = async (req: any, res: any) => {
   try {
     let result;
-    const user = req.user ? req.user : new ObjectId(1);
+    const user = req.user ? req.user : new ObjectId('000000000000000000000001');
     const sort = req.query.sort ?? '-_id';
 
     delete req.query.sort;

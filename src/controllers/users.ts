@@ -56,7 +56,7 @@ export const createUser = async (req: any, res: any, next: any) => {
 export const verifyAddress = async (req: any, res: any, next: any) => {
   try {
     const result = await User.updateOne({ _id: req.user._id }, { emailVerified: true });
-    res.json({ updated: result.nModified });
+    res.json({ updated: result.modifiedCount });
   } catch (err) {
     if (err instanceof Error) {
       res.status(err.statusCode || 500).json({ message: err.message });

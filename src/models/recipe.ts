@@ -140,7 +140,7 @@ const recipe = new Schema(
   { timestamps: true }
 );
 
-recipe.pre('save', async function (next) {
+recipe.pre('save', async function () {
   const recipe: any = this;
 
   recipe.title = recipe.title.charAt(0).toUpperCase() + recipe.title.slice(1);
@@ -148,8 +148,6 @@ recipe.pre('save', async function (next) {
   const user = await User.findOne({ _id: recipe.owner });
   // @ts-ignore
   recipe.username = user!.username;
-
-  next();
 });
 
 recipe.statics.validateUserAndCategories = async (ownerId, categories) => {

@@ -1,9 +1,11 @@
-import { ObjectId } from 'mongodb';
+import mongoose from 'mongoose';
 import { Recipe } from '../../models/recipe';
+
+const ObjectId = mongoose.Types.ObjectId;
 
 export const pagination = async (req: any, res: any, next: any) => {
   const LIMIT = 8;
-  const user = req.user ? req.user : new ObjectId(1);
+  const user = req.user ? req.user : new ObjectId('000000000000000000000001');
   const page = +req.query.page;
   const sort = req.query.sort;
 

@@ -60,7 +60,7 @@ const user = new Schema({
   },
 });
 
-user.pre('save', async function (next) {
+user.pre('save', async function () {
   const user: any = this;
 
   if (user.isModified('password')) {
@@ -68,7 +68,6 @@ user.pre('save', async function (next) {
   }
 
   await UserPlanning.create({ user: user._id });
-  next();
 });
 
 user.methods.generateAuthToken = async function () {
