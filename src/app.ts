@@ -3,9 +3,10 @@ import compression from 'compression';
 import mongoose from 'mongoose';
 import multer from 'multer';
 import helmet from 'helmet';
+import cors from 'cors';
 
 import { auth } from './middlewares/authentication';
-import { setHeaders } from './middlewares/corsHeaders';
+import { corsOptions } from './middlewares/corsHeaders';
 import { notFoundHandler } from './middlewares/notFound';
 import { verifyPicture } from './middlewares/recipes/verifyPicture';
 
@@ -21,12 +22,11 @@ import favouritesRouter from './routes/favourites';
 export const upload = multer({ dest: __dirname + '/assets', limits: { fileSize: 3000000 } });
 
 const app = express();
-
 app.use(compression());
 app.use(express.json());
 app.use(helmet());
 app.use('/images', express.static(__dirname + '/assets'));
-app.use(setHeaders);
+app.use(cors(corsOptions));
 app.use(categoriesRouter);
 app.use(ratingsRouter);
 app.use(favouritesRouter);
